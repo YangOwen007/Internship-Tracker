@@ -29,6 +29,7 @@ model User {
   email               String               @unique
   name                String?
   passwordHash        String?
+  sessionVersion      Int                  @default(0)
   tutorialState       TutorialState        @default(PENDING)
   applications        Application[]
   tags                Tag[]

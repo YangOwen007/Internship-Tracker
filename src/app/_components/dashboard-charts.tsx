@@ -14,10 +14,7 @@ import {
   XAxis,
   YAxis,
 } from "recharts";
-import {
-  BreakdownDatum,
-  WeeklyApplicationCount,
-} from "@/lib/applications";
+import { BreakdownDatum, WeeklyApplicationCount } from "@/lib/applications";
 
 type DashboardChartsProps = {
   weeklyApplications: WeeklyApplicationCount[];
@@ -42,8 +39,12 @@ function ChartTooltip({
 
   return (
     <div className="rounded-2xl border border-slate-200 bg-white/95 px-3 py-2 text-xs text-slate-700 shadow-lg">
-      <p className="font-mono text-slate-500">{label ?? payload[0]?.payload?.label}</p>
-      <p className="mt-1 font-medium text-slate-900">{payload[0]?.value ?? 0} applications</p>
+      <p className="font-mono text-slate-500">
+        {label ?? payload[0]?.payload?.label}
+      </p>
+      <p className="mt-1 font-medium text-slate-900">
+        {payload[0]?.value ?? 0} applications
+      </p>
     </div>
   );
 }
@@ -82,7 +83,7 @@ export function DashboardCharts({
               <option value="6">6 weeks</option>
               <option value="12">12 weeks</option>
               <option value="24">24 weeks</option>
-              <option value="all">all time</option>
+              <option value="all">all time (up to 10 years)</option>
             </select>
           </label>
         </div>
@@ -96,7 +97,13 @@ export function DashboardCharts({
               margin={{ top: 10, right: 6, left: -18, bottom: 0 }}
             >
               <defs>
-                <linearGradient id="applicationsArea" x1="0" y1="0" x2="0" y2="1">
+                <linearGradient
+                  id="applicationsArea"
+                  x1="0"
+                  y1="0"
+                  x2="0"
+                  y2="1"
+                >
                   <stop offset="0%" stopColor="#2f7df6" stopOpacity={0.4} />
                   <stop offset="100%" stopColor="#2f7df6" stopOpacity={0.04} />
                 </linearGradient>
@@ -142,7 +149,8 @@ export function DashboardCharts({
             </h2>
           </div>
           <p className="max-w-xs text-sm leading-6 text-slate-600">
-            Spot where your applications are concentrated so you can balance roles, locations, and momentum.
+            Spot where your applications are concentrated so you can balance
+            roles, locations, and momentum.
           </p>
         </div>
 
@@ -175,7 +183,10 @@ export function DashboardCharts({
             </div>
             <div className="grid gap-2">
               {statusBreakdown.map((entry) => (
-                <div key={entry.label} className="flex items-center justify-between text-sm text-slate-600">
+                <div
+                  key={entry.label}
+                  className="flex items-center justify-between text-sm text-slate-600"
+                >
                   <div className="flex items-center gap-2">
                     <span
                       className="h-2.5 w-2.5 rounded-full"
@@ -183,7 +194,9 @@ export function DashboardCharts({
                     />
                     <span>{entry.label}</span>
                   </div>
-                  <span className="font-mono text-slate-900">{entry.value}</span>
+                  <span className="font-mono text-slate-900">
+                    {entry.value}
+                  </span>
                 </div>
               ))}
             </div>
@@ -198,7 +211,10 @@ export function DashboardCharts({
                   layout="vertical"
                   margin={{ top: 8, right: 12, left: 12, bottom: 0 }}
                 >
-                  <CartesianGrid stroke="rgba(24, 33, 47, 0.08)" horizontal={false} />
+                  <CartesianGrid
+                    stroke="rgba(24, 33, 47, 0.08)"
+                    horizontal={false}
+                  />
                   <XAxis
                     type="number"
                     allowDecimals={false}

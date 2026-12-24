@@ -80,8 +80,11 @@ jobs:
       - name: Check shared policy documents
         run: pnpm policies:check
 
-      - name: Test
-        run: pnpm test
+      - name: Unit and PostgreSQL integration tests
+        run: pnpm test:all
 
       - name: Build
         run: pnpm build
+
+      - name: Public preview without PostgreSQL
+        run: pnpm test:smoke

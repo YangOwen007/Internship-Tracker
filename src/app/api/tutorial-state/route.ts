@@ -1,7 +1,6 @@
 import { NextResponse } from "next/server";
-import { getServerSession } from "next-auth";
 import { z } from "zod";
-import { authOptions } from "@/lib/auth";
+import { getCurrentUser } from "@/lib/auth-user";
 import { updateUserTutorialState } from "@/lib/user-account-store";
 
 const tutorialStateSchema = z.object({
@@ -9,9 +8,9 @@ const tutorialStateSchema = z.object({
 });
 
 export async function POST(request: Request) {
-  const session = await getServerSession(authOptions);
+  const user = await getCurrentUser();
 
-  if (!session?.user?.id) {
+  if (!user) {
     return NextResponse.json(
       {
         error: "Unauthorized.",
@@ -36,7 +35,7 @@ export async function POST(request: Request) {
     );
   }
 
-  await updateUserTutorialState(session.user.id, parsedBody.data.state);
+  await updateUserTutorialState(user.id, parsedBody.data.state);
 
   return NextResponse.json({
     ok: true,

@@ -2,16 +2,23 @@
 
 import Link from "next/link";
 import { useEffect, useRef } from "react";
-import { ApplicationRecord, formatDate, statusColors, statusLabels } from "@/lib/applications";
+import {
+  ApplicationRecord,
+  formatDate,
+  statusColors,
+  statusLabels,
+} from "@/lib/applications";
 
 type ApplicationDetailModalProps = {
   application: ApplicationRecord | null;
   onClose: () => void;
+  readOnly?: boolean;
 };
 
 export function ApplicationDetailModal({
   application,
   onClose,
+  readOnly = false,
 }: ApplicationDetailModalProps) {
   const closeButtonRef = useRef<HTMLButtonElement | null>(null);
   const dialogRef = useRef<HTMLDivElement | null>(null);
@@ -22,7 +29,9 @@ export function ApplicationDetailModal({
     }
 
     const previousActiveElement =
-      document.activeElement instanceof HTMLElement ? document.activeElement : null;
+      document.activeElement instanceof HTMLElement
+        ? document.activeElement
+        : null;
     const previousOverflow = document.body.style.overflow;
 
     function handleKeyDown(event: KeyboardEvent) {
@@ -86,7 +95,10 @@ export function ApplicationDetailModal({
               >
                 {application.company}
               </h2>
-              <p id="application-detail-summary" className="mt-2 text-base text-slate-600">
+              <p
+                id="application-detail-summary"
+                className="mt-2 text-base text-slate-600"
+              >
                 {application.role} in {application.location}
               </p>
             </div>
@@ -121,15 +133,21 @@ export function ApplicationDetailModal({
               Links and docs
             </p>
             <div className="mt-3 space-y-3 text-sm text-slate-700">
-              <a
-                href={application.jobLink}
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center font-medium text-[color:var(--accent-cool)] underline decoration-slate-300 underline-offset-4"
-              >
-                Open job posting
-              </a>
-              <p>Resume version: {application.resumeVersion ?? "Not set yet"}</p>
+              {readOnly ? (
+                <p>This is a fictional role, not a real job posting.</p>
+              ) : (
+                <a
+                  href={application.jobLink}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center font-medium text-[color:var(--accent-cool)] underline decoration-slate-300 underline-offset-4"
+                >
+                  Open job posting
+                </a>
+              )}
+              <p>
+                Resume version: {application.resumeVersion ?? "Not set yet"}
+              </p>
               <p>Salary: {application.salary ?? "Unknown"}</p>
             </div>
           </div>
@@ -140,7 +158,9 @@ export function ApplicationDetailModal({
             </p>
             {application.contact ? (
               <div className="mt-3 space-y-2 text-sm text-slate-700">
-                <p className="font-medium text-slate-900">{application.contact.name}</p>
+                <p className="font-medium text-slate-900">
+                  {application.contact.name}
+                </p>
                 <p>{application.contact.title}</p>
                 <p className="font-mono text-xs text-slate-500">
                   {application.contact.channel}
@@ -185,10 +205,10 @@ export function ApplicationDetailModal({
 
         <div className="mt-6 flex flex-wrap items-center gap-3">
           <Link
-            href={`/applications/${application.id}/edit`}
+            href={readOnly ? "/signup" : `/applications/${application.id}/edit`}
             className="rounded-full bg-[color:var(--foreground)] px-5 py-3 text-sm font-medium !text-white transition-colors hover:bg-slate-800"
           >
-            Edit application
+            {readOnly ? "Create your own workspace" : "Edit application"}
           </Link>
           <button
             type="button"

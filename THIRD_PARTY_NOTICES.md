@@ -16,7 +16,7 @@ Run `pnpm licenses:generate -- --registry` after a frozen dependency install. Th
 
 ## Locked packages
 
-642 package/version entries; 114 use registry-only metadata on this platform. Full text coverage is listed per entry.
+651 package/version entries; 125 use registry-only metadata on this platform. Full text coverage is listed per entry.
 
 | Package/version | Declared license | Local evidence |
 | --- | --- | --- |
@@ -86,65 +86,77 @@ Run `pnpm licenses:generate -- --registry` after a frozen dependency install. Th
 | @humanwhocodes/module-importer@1.0.1 | Apache-2.0 | 1 notice/license file(s) |
 | @humanwhocodes/retry@0.4.3 | Apache-2.0 | 1 notice/license file(s) |
 | @img/colour@1.1.0 | MIT | 1 notice/license file(s) |
-| @img/sharp-darwin-arm64@0.35.5 | Apache-2.0 | Registry metadata only; verify target-platform files |
-| @img/sharp-darwin-x64@0.35.5 | Apache-2.0 | Registry metadata only; verify target-platform files |
-| @img/sharp-freebsd-wasm32@0.35.5 | Apache-2.0 | Registry metadata only; verify target-platform files |
-| @img/sharp-libvips-darwin-arm64@1.3.4 | LGPL-3.0-or-later | Registry metadata only; verify target-platform files |
-| @img/sharp-libvips-darwin-x64@1.3.4 | LGPL-3.0-or-later | Registry metadata only; verify target-platform files |
-| @img/sharp-libvips-linux-arm64@1.3.4 | LGPL-3.0-or-later | Registry metadata only; verify target-platform files |
-| @img/sharp-libvips-linux-arm@1.3.4 | LGPL-3.0-or-later | Registry metadata only; verify target-platform files |
-| @img/sharp-libvips-linux-ppc64@1.3.4 | LGPL-3.0-or-later | Registry metadata only; verify target-platform files |
-| @img/sharp-libvips-linux-riscv64@1.3.4 | LGPL-3.0-or-later | Registry metadata only; verify target-platform files |
-| @img/sharp-libvips-linux-s390x@1.3.4 | LGPL-3.0-or-later | Registry metadata only; verify target-platform files |
-| @img/sharp-libvips-linux-x64@1.3.4 | LGPL-3.0-or-later | Registry metadata only; verify target-platform files |
-| @img/sharp-libvips-linuxmusl-arm64@1.3.4 | LGPL-3.0-or-later | Registry metadata only; verify target-platform files |
-| @img/sharp-libvips-linuxmusl-x64@1.3.4 | LGPL-3.0-or-later | Registry metadata only; verify target-platform files |
-| @img/sharp-linux-arm64@0.35.5 | Apache-2.0 | Registry metadata only; verify target-platform files |
-| @img/sharp-linux-arm@0.35.5 | Apache-2.0 | Registry metadata only; verify target-platform files |
-| @img/sharp-linux-ppc64@0.35.5 | Apache-2.0 | Registry metadata only; verify target-platform files |
-| @img/sharp-linux-riscv64@0.35.5 | Apache-2.0 | Registry metadata only; verify target-platform files |
-| @img/sharp-linux-s390x@0.35.5 | Apache-2.0 | Registry metadata only; verify target-platform files |
-| @img/sharp-linux-x64@0.35.5 | Apache-2.0 | Registry metadata only; verify target-platform files |
-| @img/sharp-linuxmusl-arm64@0.35.5 | Apache-2.0 | Registry metadata only; verify target-platform files |
-| @img/sharp-linuxmusl-x64@0.35.5 | Apache-2.0 | Registry metadata only; verify target-platform files |
-| @img/sharp-wasm32@0.35.5 | Apache-2.0 AND LGPL-3.0-or-later AND MIT | Registry metadata only; verify target-platform files |
-| @img/sharp-webcontainers-wasm32@0.35.5 | Apache-2.0 | Registry metadata only; verify target-platform files |
-| @img/sharp-win32-arm64@0.35.5 | Apache-2.0 AND LGPL-3.0-or-later | Registry metadata only; verify target-platform files |
-| @img/sharp-win32-ia32@0.35.5 | Apache-2.0 AND LGPL-3.0-or-later | Registry metadata only; verify target-platform files |
-| @img/sharp-win32-x64@0.35.5 | Apache-2.0 AND LGPL-3.0-or-later | 1 notice/license file(s) |
+| @img/sharp-darwin-arm64@0.35.6 | Apache-2.0 | Registry metadata only; verify target-platform files |
+| @img/sharp-darwin-x64@0.35.6 | Apache-2.0 | Registry metadata only; verify target-platform files |
+| @img/sharp-freebsd-wasm32@0.35.6 | Apache-2.0 | Registry metadata only; verify target-platform files |
+| @img/sharp-libvips-darwin-arm64@1.3.5 | LGPL-3.0-or-later | Registry metadata only; verify target-platform files |
+| @img/sharp-libvips-darwin-x64@1.3.5 | LGPL-3.0-or-later | Registry metadata only; verify target-platform files |
+| @img/sharp-libvips-linux-arm64@1.3.5 | LGPL-3.0-or-later | Registry metadata only; verify target-platform files |
+| @img/sharp-libvips-linux-arm@1.3.5 | LGPL-3.0-or-later | Registry metadata only; verify target-platform files |
+| @img/sharp-libvips-linux-ppc64@1.3.5 | LGPL-3.0-or-later | Registry metadata only; verify target-platform files |
+| @img/sharp-libvips-linux-riscv64@1.3.5 | LGPL-3.0-or-later | Registry metadata only; verify target-platform files |
+| @img/sharp-libvips-linux-s390x@1.3.5 | LGPL-3.0-or-later | Registry metadata only; verify target-platform files |
+| @img/sharp-libvips-linux-x64@1.3.5 | LGPL-3.0-or-later | Registry metadata only; verify target-platform files |
+| @img/sharp-libvips-linuxmusl-arm64@1.3.5 | LGPL-3.0-or-later | Registry metadata only; verify target-platform files |
+| @img/sharp-libvips-linuxmusl-x64@1.3.5 | LGPL-3.0-or-later | Registry metadata only; verify target-platform files |
+| @img/sharp-linux-arm64@0.35.6 | Apache-2.0 | Registry metadata only; verify target-platform files |
+| @img/sharp-linux-arm@0.35.6 | Apache-2.0 | Registry metadata only; verify target-platform files |
+| @img/sharp-linux-ppc64@0.35.6 | Apache-2.0 | Registry metadata only; verify target-platform files |
+| @img/sharp-linux-riscv64@0.35.6 | Apache-2.0 | Registry metadata only; verify target-platform files |
+| @img/sharp-linux-s390x@0.35.6 | Apache-2.0 | Registry metadata only; verify target-platform files |
+| @img/sharp-linux-x64@0.35.6 | Apache-2.0 | Registry metadata only; verify target-platform files |
+| @img/sharp-linuxmusl-arm64@0.35.6 | Apache-2.0 | Registry metadata only; verify target-platform files |
+| @img/sharp-linuxmusl-x64@0.35.6 | Apache-2.0 | Registry metadata only; verify target-platform files |
+| @img/sharp-wasm32@0.35.6 | Apache-2.0 AND LGPL-3.0-or-later AND MIT | Registry metadata only; verify target-platform files |
+| @img/sharp-webcontainers-wasm32@0.35.6 | Apache-2.0 | Registry metadata only; verify target-platform files |
+| @img/sharp-win32-arm64@0.35.6 | Apache-2.0 AND LGPL-3.0-or-later | Registry metadata only; verify target-platform files |
+| @img/sharp-win32-ia32@0.35.6 | Apache-2.0 AND LGPL-3.0-or-later | Registry metadata only; verify target-platform files |
+| @img/sharp-win32-x64@0.35.6 | Apache-2.0 AND LGPL-3.0-or-later | 1 notice/license file(s) |
 | @jridgewell/gen-mapping@0.3.13 | MIT | 1 notice/license file(s) |
 | @jridgewell/remapping@2.3.5 | MIT | 1 notice/license file(s) |
 | @jridgewell/resolve-uri@3.1.2 | MIT | 1 notice/license file(s) |
 | @jridgewell/sourcemap-codec@1.5.5 | MIT | 1 notice/license file(s) |
 | @jridgewell/trace-mapping@0.3.31 | MIT | 1 notice/license file(s) |
 | @napi-rs/wasm-runtime@1.1.6 | MIT | Registry metadata only; verify target-platform files |
-| @next/env@16.3.8 | MIT | Metadata only; verify upstream text |
-| @next/eslint-plugin-next@16.3.8 | MIT | Metadata only; verify upstream text |
-| @next/swc-darwin-arm64@16.3.8 | MIT | Registry metadata only; verify target-platform files |
-| @next/swc-darwin-x64@16.3.8 | MIT | Registry metadata only; verify target-platform files |
-| @next/swc-linux-arm64-gnu@16.3.8 | MIT | Registry metadata only; verify target-platform files |
-| @next/swc-linux-arm64-musl@16.3.8 | MIT | Registry metadata only; verify target-platform files |
-| @next/swc-linux-x64-gnu@16.3.8 | MIT | Registry metadata only; verify target-platform files |
-| @next/swc-linux-x64-musl@16.3.8 | MIT | Registry metadata only; verify target-platform files |
-| @next/swc-win32-arm64-msvc@16.3.8 | MIT | Registry metadata only; verify target-platform files |
-| @next/swc-win32-x64-msvc@16.3.8 | MIT | Metadata only; verify upstream text |
+| @next/env@16.5.3 | MIT | 1 notice/license file(s) |
+| @next/eslint-plugin-next@16.5.3 | MIT | 1 notice/license file(s) |
+| @next/safe-image-optimization-darwin-arm64@0.0.5 | MIT | Registry metadata only; verify target-platform files |
+| @next/safe-image-optimization-darwin-x64@0.0.5 | MIT | Registry metadata only; verify target-platform files |
+| @next/safe-image-optimization-freebsd-wasm@0.0.5 | MIT | Registry metadata only; verify target-platform files |
+| @next/safe-image-optimization-linux-arm64-gnu@0.0.5 | MIT | Registry metadata only; verify target-platform files |
+| @next/safe-image-optimization-linux-arm64-musl@0.0.5 | MIT | Registry metadata only; verify target-platform files |
+| @next/safe-image-optimization-linux-riscv64-gnu@0.0.5 | MIT | Registry metadata only; verify target-platform files |
+| @next/safe-image-optimization-linux-x64-gnu@0.0.5 | MIT | Registry metadata only; verify target-platform files |
+| @next/safe-image-optimization-linux-x64-musl@0.0.5 | MIT | Registry metadata only; verify target-platform files |
+| @next/safe-image-optimization-webcontainers-wasm@0.0.5 | MIT | Registry metadata only; verify target-platform files |
+| @next/safe-image-optimization-win32-arm64-msvc@0.0.5 | MIT | Registry metadata only; verify target-platform files |
+| @next/safe-image-optimization-win32-x64-msvc@0.0.5 | MIT | 1 notice/license file(s) |
+| @next/safe-image-optimization@0.0.5 | MIT | 1 notice/license file(s) |
+| @next/swc-darwin-arm64@16.5.3 | MIT | Registry metadata only; verify target-platform files |
+| @next/swc-darwin-x64@16.5.3 | MIT | Registry metadata only; verify target-platform files |
+| @next/swc-linux-arm64-gnu@16.5.3 | MIT | Registry metadata only; verify target-platform files |
+| @next/swc-linux-arm64-musl@16.5.3 | MIT | Registry metadata only; verify target-platform files |
+| @next/swc-linux-x64-gnu@16.5.3 | MIT | Registry metadata only; verify target-platform files |
+| @next/swc-linux-x64-musl@16.5.3 | MIT | Registry metadata only; verify target-platform files |
+| @next/swc-win32-arm64-msvc@16.5.3 | MIT | Registry metadata only; verify target-platform files |
+| @next/swc-win32-x64-msvc@16.5.3 | MIT | 1 notice/license file(s) |
 | @nodelib/fs.scandir@2.1.5 | MIT | 1 notice/license file(s) |
 | @nodelib/fs.stat@2.0.5 | MIT | 1 notice/license file(s) |
 | @nodelib/fs.walk@1.2.8 | MIT | 1 notice/license file(s) |
 | @nolyfill/is-core-module@1.0.39 | MIT | 1 notice/license file(s) |
 | @panva/hkdf@1.2.1 | MIT | 1 notice/license file(s) |
-| @prisma/adapter-pg@7.10.0 | Apache-2.0 | 1 notice/license file(s) |
-| @prisma/client-runtime-utils@7.10.0 | Apache-2.0 | 1 notice/license file(s) |
-| @prisma/client@7.10.0 | Apache-2.0 | 1 notice/license file(s) |
-| @prisma/config@7.10.0 | Apache-2.0 | 1 notice/license file(s) |
-| @prisma/debug@7.10.0 | Apache-2.0 | 1 notice/license file(s) |
+| @prisma/adapter-pg@7.10.1 | Apache-2.0 | 1 notice/license file(s) |
+| @prisma/client-runtime-utils@7.10.1 | Apache-2.0 | 1 notice/license file(s) |
+| @prisma/client@7.10.1 | Apache-2.0 | 1 notice/license file(s) |
+| @prisma/config@7.10.1 | Apache-2.0 | 1 notice/license file(s) |
+| @prisma/debug@7.10.1 | Apache-2.0 | 1 notice/license file(s) |
 | @prisma/debug@7.2.0 | Apache-2.0 | 1 notice/license file(s) |
 | @prisma/dev@0.24.17 | ISC | Metadata only; verify upstream text |
-| @prisma/driver-adapter-utils@7.10.0 | Apache-2.0 | 1 notice/license file(s) |
-| @prisma/engines-version@7.10.0-4.0edf323efd1d98336f3f0a68684b56f689b900d3 | Apache-2.0 | 1 notice/license file(s) |
-| @prisma/engines@7.10.0 | Apache-2.0 | 1 notice/license file(s) |
-| @prisma/fetch-engine@7.10.0 | Apache-2.0 | 1 notice/license file(s) |
-| @prisma/get-platform@7.10.0 | Apache-2.0 | 1 notice/license file(s) |
+| @prisma/driver-adapter-utils@7.10.1 | Apache-2.0 | 1 notice/license file(s) |
+| @prisma/engines-version@8.1.0-1.d1b3f377ca835d73fd50954a5e22128b9ebdd6b8 | Apache-2.0 | 1 notice/license file(s) |
+| @prisma/engines@7.10.1 | Apache-2.0 | 1 notice/license file(s) |
+| @prisma/fetch-engine@7.10.1 | Apache-2.0 | 1 notice/license file(s) |
+| @prisma/get-platform@7.10.1 | Apache-2.0 | 1 notice/license file(s) |
 | @prisma/get-platform@7.2.0 | Apache-2.0 | 1 notice/license file(s) |
 | @prisma/query-plan-executor@7.2.0 | Apache-2.0 | 1 notice/license file(s) |
 | @prisma/streams-local@0.1.11 | Apache-2.0 | 5 notice/license file(s) |
@@ -161,7 +173,7 @@ Run `pnpm licenses:generate -- --registry` after a frozen dependency install. Th
 | @rtsao/scc@1.1.0 | MIT | 1 notice/license file(s) |
 | @standard-schema/spec@1.1.0 | MIT | 1 notice/license file(s) |
 | @standard-schema/utils@0.3.0 | MIT | 1 notice/license file(s) |
-| @swc/helpers@0.5.23 | Apache-2.0 | 1 notice/license file(s) |
+| @swc/helpers@0.5.24 | Apache-2.0 | 1 notice/license file(s) |
 | @tailwindcss/node@4.3.2 | MIT | 1 notice/license file(s) |
 | @tailwindcss/oxide-android-arm64@4.3.2 | MIT | Registry metadata only; verify target-platform files |
 | @tailwindcss/oxide-darwin-arm64@4.3.2 | MIT | Registry metadata only; verify target-platform files |
@@ -283,20 +295,18 @@ Run `pnpm licenses:generate -- --registry` after a frozen dependency install. Th
 | call-bind@1.0.9 | MIT | 1 notice/license file(s) |
 | call-bound@1.0.4 | MIT | 1 notice/license file(s) |
 | callsites@3.1.0 | MIT | 1 notice/license file(s) |
-| caniuse-lite@1.0.30001803 | CC-BY-4.0 | 1 notice/license file(s) |
 | caniuse-lite@1.0.30001814 | CC-BY-4.0 | 1 notice/license file(s) |
 | chalk@4.1.2 | MIT | 1 notice/license file(s) |
 | chokidar@5.0.0 | MIT | 1 notice/license file(s) |
 | classnames@2.5.1 | MIT | 1 notice/license file(s) |
 | client-only@0.0.1 | MIT | Metadata only; verify upstream text |
-| clsx@2.1.1 | MIT | 1 notice/license file(s) |
 | color-convert@2.0.1 | MIT | 1 notice/license file(s) |
 | color-name@1.1.4 | MIT | 1 notice/license file(s) |
 | concat-map@0.0.1 | MIT | 1 notice/license file(s) |
 | confbox@0.2.4 | MIT | 1 notice/license file(s) |
 | convert-source-map@2.0.0 | MIT | 1 notice/license file(s) |
 | cookie@0.7.2 | MIT | 1 notice/license file(s) |
-| cross-spawn@7.0.6 | MIT | 1 notice/license file(s) |
+| cross-spawn@7.1.2 | MIT | 1 notice/license file(s) |
 | csstype@3.2.3 | MIT | 1 notice/license file(s) |
 | d3-array@3.2.1 | ISC | 1 notice/license file(s) |
 | d3-array@3.2.4 | ISC | 1 notice/license file(s) |
@@ -331,7 +341,7 @@ Run `pnpm licenses:generate -- --registry` after a frozen dependency install. Th
 | doctrine@2.1.0 | Apache-2.0 | 3 notice/license file(s) |
 | dotenv@17.4.2 | BSD-2-Clause | 1 notice/license file(s) |
 | dunder-proto@1.0.1 | MIT | 1 notice/license file(s) |
-| effect@3.20.0 | MIT | 1 notice/license file(s) |
+| effect@3.22.6 | MIT | 1 notice/license file(s) |
 | electron-to-chromium@1.5.445 | ISC | 1 notice/license file(s) |
 | elkjs@0.11.1 | EPL-2.0 | 1 notice/license file(s) |
 | emoji-regex@9.2.2 | MIT | 1 notice/license file(s) |
@@ -347,11 +357,11 @@ Run `pnpm licenses:generate -- --registry` after a frozen dependency install. Th
 | es-set-tostringtag@2.1.0 | MIT | 1 notice/license file(s) |
 | es-shim-unscopables@1.1.0 | MIT | 1 notice/license file(s) |
 | es-to-primitive@1.3.4 | MIT | 1 notice/license file(s) |
-| es-toolkit@1.49.0 | MIT | 1 notice/license file(s) |
+| es-toolkit@1.54.0 | MIT | 2 notice/license file(s) |
 | esbuild@0.28.1 | MIT | 1 notice/license file(s) |
 | escalade@3.2.0 | MIT | 1 notice/license file(s) |
 | escape-string-regexp@4.0.0 | MIT | 1 notice/license file(s) |
-| eslint-config-next@16.3.8 | MIT | Metadata only; verify upstream text |
+| eslint-config-next@16.5.3 | MIT | 1 notice/license file(s) |
 | eslint-import-resolver-node@0.3.10 | MIT | 1 notice/license file(s) |
 | eslint-import-resolver-typescript@3.10.1 | ISC | Registry metadata only; verify target-platform files |
 | eslint-module-utils@2.14.0 | MIT | 1 notice/license file(s) |
@@ -378,7 +388,7 @@ Run `pnpm licenses:generate -- --registry` after a frozen dependency install. Th
 | fast-json-stable-stringify@2.1.0 | MIT | 1 notice/license file(s) |
 | fast-levenshtein@2.0.6 | MIT | 1 notice/license file(s) |
 | fast-querystring@1.1.2 | MIT | 1 notice/license file(s) |
-| fast-uri@3.1.8 | BSD-3-Clause | 1 notice/license file(s) |
+| fast-uri@3.1.9 | BSD-3-Clause | 1 notice/license file(s) |
 | fastq@1.20.1 | ISC | 1 notice/license file(s) |
 | fdir@6.5.0 | MIT | 1 notice/license file(s) |
 | file-entry-cache@8.0.0 | MIT | 1 notice/license file(s) |
@@ -494,7 +504,7 @@ Run `pnpm licenses:generate -- --registry` after a frozen dependency install. Th
 | loose-envify@1.4.0 | MIT | 1 notice/license file(s) |
 | lru-cache@5.1.1 | ISC | 1 notice/license file(s) |
 | lru-cache@6.0.0 | ISC | 1 notice/license file(s) |
-| lru.min@1.1.4 | MIT | 1 notice/license file(s) |
+| lru.min@1.1.5 | MIT | 1 notice/license file(s) |
 | magic-string@0.30.21 | MIT | 1 notice/license file(s) |
 | math-intrinsics@1.1.0 | MIT | 1 notice/license file(s) |
 | merge2@1.4.1 | MIT | 1 notice/license file(s) |
@@ -503,13 +513,12 @@ Run `pnpm licenses:generate -- --registry` after a frozen dependency install. Th
 | minimatch@3.1.5 | ISC | 1 notice/license file(s) |
 | minimist@1.2.8 | MIT | 1 notice/license file(s) |
 | ms@2.1.3 | MIT | 1 notice/license file(s) |
-| mysql2@3.24.5 | MIT | 2 notice/license file(s) |
-| named-placeholders@1.1.6 | MIT | 1 notice/license file(s) |
+| mysql2@3.27.0 | MIT | 2 notice/license file(s) |
 | nanoid@3.3.20 | MIT | 1 notice/license file(s) |
 | napi-postinstall@0.3.4 | MIT | 1 notice/license file(s) |
 | natural-compare@1.4.0 | MIT | Metadata only; verify upstream text |
 | next-auth@4.24.15 | ISC | Metadata only; verify upstream text |
-| next@16.3.8 | MIT | 132 notice/license file(s) |
+| next@16.5.3 | MIT | 131 notice/license file(s) |
 | node-exports-info@1.6.2 | MIT | 1 notice/license file(s) |
 | node-releases@2.0.57 | MIT | 1 notice/license file(s) |
 | oauth@0.9.15 | MIT | 1 notice/license file(s) |
@@ -559,19 +568,19 @@ Run `pnpm licenses:generate -- --registry` after a frozen dependency install. Th
 | preact@10.29.7 | MIT | 1 notice/license file(s) |
 | prelude-ls@1.2.1 | MIT | 1 notice/license file(s) |
 | pretty-format@3.8.0 | MIT | 1 notice/license file(s) |
-| prisma@7.10.0 | Apache-2.0 | 1 notice/license file(s) |
+| prisma@7.10.1 | Apache-2.0 | 1 notice/license file(s) |
 | prop-types@15.8.1 | MIT | 1 notice/license file(s) |
 | proper-lockfile@4.1.2 | MIT | 1 notice/license file(s) |
 | punycode@2.3.1 | MIT | 1 notice/license file(s) |
 | pure-rand@6.1.0 | MIT | 1 notice/license file(s) |
 | queue-microtask@1.2.3 | MIT | 1 notice/license file(s) |
 | rc9@3.0.1 | MIT | 1 notice/license file(s) |
-| react-dom@19.2.4 | MIT | 1 notice/license file(s) |
+| react-dom@19.3.1 | MIT | 1 notice/license file(s) |
 | react-is@16.13.1 | MIT | 1 notice/license file(s) |
 | react-redux@9.3.0 | MIT | 1 notice/license file(s) |
-| react@19.2.4 | MIT | 1 notice/license file(s) |
+| react@19.3.1 | MIT | 1 notice/license file(s) |
 | readdirp@5.0.0 | MIT | 1 notice/license file(s) |
-| recharts@3.9.2 | MIT | 1 notice/license file(s) |
+| recharts@3.11.3 | MIT | 1 notice/license file(s) |
 | redux-thunk@3.1.0 | MIT | 1 notice/license file(s) |
 | redux@5.0.1 | MIT | 1 notice/license file(s) |
 | reflect.getprototypeof@1.0.10 | MIT | 1 notice/license file(s) |
@@ -592,13 +601,13 @@ Run `pnpm licenses:generate -- --registry` after a frozen dependency install. Th
 | safe-regex-test@1.1.0 | MIT | 1 notice/license file(s) |
 | safe-regex2@5.1.1 | MIT | 1 notice/license file(s) |
 | safer-buffer@2.1.2 | MIT | 1 notice/license file(s) |
-| scheduler@0.27.0 | MIT | 1 notice/license file(s) |
-| semver@6.3.1 | ISC | 1 notice/license file(s) |
-| semver@7.8.5 | ISC | 1 notice/license file(s) |
+| scheduler@0.28.0 | MIT | 1 notice/license file(s) |
+| semver@6.3.2 | ISC | 1 notice/license file(s) |
+| semver@7.8.6 | ISC | 1 notice/license file(s) |
 | set-function-length@1.2.2 | MIT | 1 notice/license file(s) |
 | set-function-name@2.0.2 | MIT | 1 notice/license file(s) |
 | set-proto@1.0.0 | MIT | 1 notice/license file(s) |
-| sharp@0.35.5 | Apache-2.0 | 1 notice/license file(s) |
+| sharp@0.35.6 | Apache-2.0 | 1 notice/license file(s) |
 | shebang-command@2.0.0 | MIT | 1 notice/license file(s) |
 | shebang-regex@3.0.0 | MIT | 1 notice/license file(s) |
 | side-channel-list@1.0.1 | MIT | 1 notice/license file(s) |
@@ -609,7 +618,7 @@ Run `pnpm licenses:generate -- --registry` after a frozen dependency install. Th
 | signal-exit@4.1.0 | ISC | 1 notice/license file(s) |
 | source-map-js@1.2.2 | BSD-3-Clause | 1 notice/license file(s) |
 | split2@4.2.0 | ISC | 1 notice/license file(s) |
-| sql-escaper@1.5.2 | MIT | 1 notice/license file(s) |
+| sql-escaper@1.10.5 | MIT | 1 notice/license file(s) |
 | stable-hash@0.0.5 | MIT | Metadata only; verify upstream text |
 | std-env@3.10.0 | MIT | 1 notice/license file(s) |
 | stop-iteration-iterator@1.1.0 | MIT | 1 notice/license file(s) |
@@ -631,7 +640,7 @@ Run `pnpm licenses:generate -- --registry` after a frozen dependency install. Th
 | to-regex-range@5.0.1 | MIT | 1 notice/license file(s) |
 | ts-api-utils@2.5.0 | MIT | 1 notice/license file(s) |
 | tsconfig-paths@3.15.0 | MIT | 1 notice/license file(s) |
-| tslib@2.8.1 | 0BSD | 1 notice/license file(s) |
+| tslib@2.8.1 | 0BSD | Registry metadata only; verify target-platform files |
 | tsx@4.23.0 | MIT | 1 notice/license file(s) |
 | type-check@0.4.0 | MIT | 1 notice/license file(s) |
 | typed-array-buffer@1.0.3 | MIT | 1 notice/license file(s) |
@@ -648,7 +657,7 @@ Run `pnpm licenses:generate -- --registry` after a frozen dependency install. Th
 | use-sync-external-store@1.6.0 | MIT | 1 notice/license file(s) |
 | uuid@11.1.1 | MIT | 1 notice/license file(s) |
 | valibot@1.4.2 | MIT | 1 notice/license file(s) |
-| victory-vendor@37.3.6 | MIT AND ISC | 13 notice/license file(s) |
+| victory-vendor@38.2.1 | MIT AND ISC AND BSD-3-Clause | 14 notice/license file(s) |
 | which-boxed-primitive@1.1.1 | MIT | 1 notice/license file(s) |
 | which-builtin-type@1.2.1 | MIT | 1 notice/license file(s) |
 | which-collection@1.0.2 | MIT | 1 notice/license file(s) |
@@ -661,4 +670,4 @@ Run `pnpm licenses:generate -- --registry` after a frozen dependency install. Th
 | yocto-queue@0.1.0 | MIT | 1 notice/license file(s) |
 | zeptomatch@2.1.0 | MIT | 1 notice/license file(s) |
 | zod-validation-error@4.0.2 | MIT | 1 notice/license file(s) |
-| zod@4.4.3 | MIT | 1 notice/license file(s) |
+| zod@4.6.7 | MIT | 1 notice/license file(s) |

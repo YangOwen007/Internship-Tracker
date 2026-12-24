@@ -20,7 +20,12 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "test": "node --import tsx --test \"test/**/*.test.ts\"",
+    "test": "pnpm test:unit",
+    "test:unit": "node --import tsx --test test/security-and-application-helpers.test.ts test/legal-config.test.ts test/dashboard-analytics.test.ts test/demo-data.test.ts test/pagination.test.ts test/session-version.test.ts",
+    "test:integration": "node --import tsx --test test/database-authorization.test.ts test/password-reset.test.ts test/account-deletion.test.ts",
+    "test:all": "pnpm test:unit && pnpm test:integration",
+    "test:smoke": "node scripts/public-smoke.mjs",
+    "verify": "pnpm lint && pnpm typecheck && pnpm policies:check && pnpm test:unit && pnpm build && pnpm test:smoke",
     "typecheck": "tsc --noEmit",
     "db:generate": "prisma generate",
     "db:migrate:dev": "prisma migrate dev",
@@ -33,15 +38,15 @@
     "db:postgres:logs": "docker compose -f docker-compose.postgres.yml logs -f postgres"
   },
   "dependencies": {
-    "@prisma/adapter-pg": "7.10.0",
-    "@prisma/client": "7.10.0",
+    "@prisma/adapter-pg": "7.10.1",
+    "@prisma/client": "7.10.1",
     "bcryptjs": "^3.0.3",
-    "next": "16.3.8",
+    "next": "16.5.3",
     "next-auth": "4.24.15",
-    "react": "19.2.4",
-    "react-dom": "19.2.4",
-    "recharts": "^3.9.2",
-    "zod": "^4.4.3"
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "recharts": "^3.11.3",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4",
@@ -50,8 +55,8 @@
     "@types/react-dom": "^19",
     "dotenv": "^17.4.2",
     "eslint": "^9",
-    "eslint-config-next": "16.3.8",
-    "prisma": "7.10.0",
+    "eslint-config-next": "16.5.3",
+    "prisma": "7.10.1",
     "tailwindcss": "^4",
     "tsx": "^4.23.0",
     "typescript": "^5"

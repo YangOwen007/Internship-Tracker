@@ -83,6 +83,20 @@ a {
   contain: layout paint style;
 }
 
+/* A single restrained entrance, never applied to scrolling or chart tooltips. */
+@keyframes landing-enter {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.landing-reveal { animation: landing-enter 450ms ease-out both; }
+.landing-board { background-image: radial-gradient(circle at top right, #ff7a5912, transparent 65%); }
+
+@media (prefers-reduced-motion: reduce) {
+  .landing-reveal { animation: none; }
+  *, *::before, *::after { scroll-behavior: auto !important; }
+}
+
 @media (max-width: 768px) {
   .panel {
     box-shadow: 0 8px 18px rgba(24, 33, 47, 0.05);

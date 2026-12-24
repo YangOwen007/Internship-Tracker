@@ -8,7 +8,7 @@ import { ApplicationFilters } from "@/app/_components/application-filters";
 import { ApplicationViewToggle } from "@/app/_components/application-view-toggle";
 import { LazyDashboardCharts } from "@/app/_components/lazy-dashboard-charts";
 import { PriorityQueue } from "@/app/_components/priority-queue";
-import { QuickStatusForm } from "@/app/applications/_components/quick-status-form";
+import { ApplicationTable } from "@/app/_components/application-table";
 import {
   ApplicationRecord,
   ApplicationStatus,
@@ -42,6 +42,7 @@ type DashboardShellProps = {
     urgencyLabel: string;
   }>;
   statusBreakdown: BreakdownDatum[];
+  readOnly?: boolean;
 };
 
 const pipelineStatuses = statuses.filter(
@@ -54,14 +55,19 @@ export function DashboardShell({
   locationBreakdown,
   priorityQueue,
   statusBreakdown,
+  readOnly = false,
 }: DashboardShellProps) {
   const [search, setSearch] = useState("");
   const [selectedStatus, setSelectedStatus] = useState("");
   const [selectedLocation, setSelectedLocation] = useState("");
   const [selectedSort, setSelectedSort] = useState("newest");
   const [selectedView, setSelectedView] = useState<"board" | "table">("table");
-  const [selectedTimeframe, setSelectedTimeframe] = useState<"6" | "12" | "24" | "all">("6");
-  const [selectedApplicationId, setSelectedApplicationId] = useState<string | null>(null);
+  const [selectedTimeframe, setSelectedTimeframe] = useState<
+    "6" | "12" | "24" | "all"
+  >("6");
+  const [selectedApplicationId, setSelectedApplicationId] = useState<
+    string | null
+  >(null);
   const deferredSearch = useDeferredValue(search);
   const hasApplications = applications.length > 0;
 
@@ -78,12 +84,19 @@ export function DashboardShell({
         ),
         selectedSort,
       ),
-    [applications, deferredSearch, selectedLocation, selectedSort, selectedStatus],
+    [
+      applications,
+      deferredSearch,
+      selectedLocation,
+      selectedSort,
+      selectedStatus,
+    ],
   );
   const selectedApplication = useMemo(
     () =>
-      applications.find((application) => application.id === selectedApplicationId) ??
-      null,
+      applications.find(
+        (application) => application.id === selectedApplicationId,
+      ) ?? null,
     [applications, selectedApplicationId],
   );
   const availableLocations = useMemo(
@@ -98,7 +111,9 @@ export function DashboardShell({
       Object.fromEntries(
         statuses.map((status) => [
           status,
-          filteredApplications.filter((application) => application.status === status),
+          filteredApplications.filter(
+            (application) => application.status === status,
+          ),
         ]),
       ) as Record<ApplicationStatus, ApplicationRecord[]>,
     [filteredApplications],
@@ -116,23 +131,25 @@ export function DashboardShell({
       {
         label: "Applications",
         value: dashboardMetrics.total,
-        detail: `${dashboardMetrics.active} active opportunities across the pipeline`,
+        detail: `${dashboardMetrics.submitted} submitted, ${dashboardMetrics.active} active opportunities`,
         accent: "var(--accent-cool)",
       },
       {
         label: "Response Rate",
         value: `${dashboardMetrics.responseRate}%`,
-        detail: "Counts OA, interview progress, offers, and explicit rejections",
+        detail:
+          "OA, interview stages, offers, or rejections / known submissions",
         accent: "var(--success)",
       },
       {
-        label: "Interview Rate",
+        label: "Interview-stage share",
         value: `${dashboardMetrics.interviewRate}%`,
-        detail: "Signal for whether targeting and resume positioning are working",
+        detail:
+          "Currently interviewing, at final round, or offered / known submissions",
         accent: "var(--warning)",
       },
       {
-        label: "Offers",
+        label: "Offer share",
         value: `${dashboardMetrics.offerRate}%`,
         detail: `${dashboardMetrics.deadlines} upcoming deadlines and follow-ups tracked`,
         accent: "var(--accent)",
@@ -159,17 +176,19 @@ export function DashboardShell({
                   Internship search command center
                 </span>
                 <span className="rounded-full bg-slate-900 px-3 py-1 font-mono text-xs text-white">
-                  Private workspace
+                  {readOnly ? "Fictional demo workspace" : "Private workspace"}
                 </span>
               </div>
               <div className="max-w-3xl space-y-4">
-                <p className="eyebrow text-xs">Track momentum, deadlines, and next steps in one place</p>
+                <p className="eyebrow text-xs">
+                  Track momentum, deadlines, and next steps in one place
+                </p>
                 <h1 className="text-4xl font-semibold tracking-[-0.04em] text-slate-950 sm:text-5xl lg:text-6xl">
                   Keep your recruiting search calm, clear, and easy to act on.
                 </h1>
                 <p className="max-w-2xl text-base leading-7 text-slate-600 sm:text-lg">
-                  Review active applications, upcoming deadlines, and the stages that need
-                  attention so you always know what to do next.
+                  Review active applications, upcoming deadlines, and the stages
+                  that need attention so you always know what to do next.
                 </p>
               </div>
               <div className="flex flex-wrap gap-3" data-tour-id="hero-actions">
@@ -181,9 +200,9 @@ export function DashboardShell({
                 </a>
                 <Link
                   className="rounded-full bg-[color:var(--accent)] px-5 py-3 text-sm font-medium text-slate-950 transition-opacity hover:opacity-90"
-                  href="/applications/new"
+                  href={readOnly ? "/signup" : "/applications/new"}
                 >
-                  Add application
+                  {readOnly ? "Create your workspace" : "Add application"}
                 </Link>
                 <a
                   className="rounded-full border border-slate-300 bg-white/80 px-5 py-3 text-sm font-medium text-slate-700 transition-colors hover:border-slate-400 hover:bg-white"
@@ -211,16 +230,20 @@ export function DashboardShell({
               </div>
               <ul className="mt-6 grid gap-3 text-sm text-slate-700">
                 <li className="rounded-2xl bg-white/90 px-4 py-3">
-                  {dashboardMetrics.active} active opportunities are currently moving through your pipeline.
+                  {dashboardMetrics.active} active opportunities are currently
+                  moving through your pipeline.
                 </li>
                 <li className="rounded-2xl bg-white/90 px-4 py-3">
-                  {dashboardMetrics.deadlines} upcoming deadlines or follow-ups are worth watching.
+                  {dashboardMetrics.deadlines} upcoming deadlines or follow-ups
+                  are worth watching.
                 </li>
                 <li className="rounded-2xl bg-white/90 px-4 py-3">
-                  Response rate is {dashboardMetrics.responseRate}% across all tracked applications.
+                  Response rate is {dashboardMetrics.responseRate}% across{" "}
+                  {dashboardMetrics.submitted} known submissions.
                 </li>
                 <li className="rounded-2xl bg-white/90 px-4 py-3">
-                  Interview rate is {dashboardMetrics.interviewRate}%, which helps you judge how your outreach is landing.
+                  {dashboardMetrics.interviewRate}% of known submissions are
+                  currently interviewing, at final round, or offered.
                 </li>
               </ul>
             </div>
@@ -238,8 +261,9 @@ export function DashboardShell({
                   Add your first application to bring the tracker to life.
                 </h2>
                 <p className="mt-4 max-w-2xl text-sm leading-7 text-slate-600 sm:text-base">
-                  Once you add a role, this dashboard will start filling in with pipeline
-                  stages, deadlines, analytics, and follow-up priorities.
+                  Once you add a role, this dashboard will start filling in with
+                  pipeline stages, deadlines, analytics, and follow-up
+                  priorities.
                 </p>
                 <div className="mt-6 flex flex-wrap gap-3">
                   <Link
@@ -258,13 +282,16 @@ export function DashboardShell({
               </div>
               <div className="grid gap-3 text-sm text-slate-700">
                 <div className="rounded-2xl bg-white/90 px-4 py-4">
-                  Save company, role, location, links, salary, and resume version.
+                  Save company, role, location, links, salary, and resume
+                  version.
                 </div>
                 <div className="rounded-2xl bg-white/90 px-4 py-4">
-                  Track stages like applied, OA, interview, final round, and offer.
+                  Track stages like applied, OA, interview, final round, and
+                  offer.
                 </div>
                 <div className="rounded-2xl bg-white/90 px-4 py-4">
-                  Add contacts, notes, and deadlines so follow-ups never slip through.
+                  Add contacts, notes, and deadlines so follow-ups never slip
+                  through.
                 </div>
               </div>
             </div>
@@ -277,7 +304,10 @@ export function DashboardShell({
         >
           <div className="grid gap-4 sm:grid-cols-2">
             {metricCards.map((metric) => (
-              <article key={metric.label} className="panel rounded-[1.5rem] p-5">
+              <article
+                key={metric.label}
+                className="panel rounded-[1.5rem] p-5"
+              >
                 <div
                   className="h-2 w-20 rounded-full"
                   style={{ backgroundColor: metric.accent }}
@@ -316,12 +346,16 @@ export function DashboardShell({
                 </h2>
               </div>
               <p className="max-w-md text-sm leading-6 text-slate-600">
-                Scan each stage to see where momentum is building and where follow-up is still needed.
+                Scan each stage to see where momentum is building and where
+                follow-up is still needed.
               </p>
             </div>
             <div className="mt-6 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
               {pipelineStatuses.map((status) => (
-                <div key={status} className="rounded-[1.5rem] border border-slate-200 bg-white/80 p-4">
+                <div
+                  key={status}
+                  className="rounded-[1.5rem] border border-slate-200 bg-white/80 p-4"
+                >
                   <div className="flex items-center justify-between">
                     <span
                       className={`rounded-full px-3 py-1 text-xs font-medium ${statusColors[status]}`}
@@ -333,7 +367,7 @@ export function DashboardShell({
                     </span>
                   </div>
                   <div className="mt-4 space-y-3">
-                    {statusTotals[status].map((application) => (
+                    {statusTotals[status].slice(0, 3).map((application) => (
                       <div
                         key={application.id}
                         className="rounded-2xl border border-slate-200 bg-slate-50/70 p-3"
@@ -343,7 +377,9 @@ export function DashboardShell({
                             <p className="text-sm font-semibold text-slate-900">
                               {application.company}
                             </p>
-                            <p className="mt-1 text-sm text-slate-600">{application.role}</p>
+                            <p className="mt-1 text-sm text-slate-600">
+                              {application.role}
+                            </p>
                           </div>
                           <span className="font-mono text-xs text-slate-500">
                             {formatDate(application.nextDeadline)}
@@ -354,6 +390,23 @@ export function DashboardShell({
                         </p>
                       </div>
                     ))}
+                    {statusTotals[status].length > 3 ? (
+                      <button
+                        type="button"
+                        className="text-xs font-medium underline underline-offset-4"
+                        onClick={() => {
+                          setSelectedStatus(status);
+                          document
+                            .getElementById("applications")
+                            ?.scrollIntoView({
+                              behavior: "smooth",
+                              block: "start",
+                            });
+                        }}
+                      >
+                        View all {statusTotals[status].length} in workspace
+                      </button>
+                    ) : null}
                   </div>
                 </div>
               ))}
@@ -363,7 +416,9 @@ export function DashboardShell({
           <div id="next-actions" data-tour-id="next-actions">
             <PriorityQueue
               applications={priorityQueue}
-              onOpenApplication={(applicationId) => setSelectedApplicationId(applicationId)}
+              onOpenApplication={(applicationId) =>
+                setSelectedApplicationId(applicationId)
+              }
             />
           </div>
         </section>
@@ -381,7 +436,7 @@ export function DashboardShell({
             </div>
             <div className="flex flex-wrap items-center gap-3">
               <div className="rounded-full border border-slate-200 bg-white/85 px-4 py-2 font-mono text-xs text-slate-600">
-                {filteredApplications.length} of {applications.length} shown
+                {filteredApplications.length} of {applications.length} match
               </div>
               <ApplicationViewToggle
                 currentView={selectedView}
@@ -410,122 +465,22 @@ export function DashboardShell({
               <ApplicationBoard
                 applications={filteredApplications}
                 sort={selectedSort}
+                readOnly={readOnly}
+                onOpenApplication={setSelectedApplicationId}
               />
             ) : (
-              <div className="overflow-hidden rounded-[1.5rem] border border-slate-200">
-                <div className="hidden grid-cols-[1.1fr_1.4fr_0.8fr_0.9fr_1.2fr_1.4fr] gap-3 bg-slate-100/80 px-4 py-3 text-xs font-medium uppercase tracking-[0.12em] text-slate-500 md:grid">
-                  <span>Company</span>
-                  <span>Role</span>
-                  <span>Status</span>
-                  <span>Deadline</span>
-                  <span>Contact</span>
-                  <span>Notes</span>
-                </div>
-
-                <div className="divide-y divide-slate-200 bg-white/90">
-                  {filteredApplications.map((application) => (
-                    <div
-                      key={application.id}
-                      className="grid gap-3 px-4 py-4 md:grid-cols-[1.1fr_1.4fr_0.8fr_0.9fr_1.2fr_1.4fr] md:items-start"
-                    >
-                      <div>
-                        <p className="font-semibold text-slate-900">{application.company}</p>
-                        <div className="mt-2 flex flex-wrap items-center gap-3 text-sm">
-                          <a
-                            className="text-slate-500 underline decoration-slate-300 underline-offset-4"
-                            href={application.jobLink}
-                            target="_blank"
-                            rel="noreferrer"
-                          >
-                            Job posting
-                          </a>
-                          <button
-                            type="button"
-                            onClick={() => setSelectedApplicationId(application.id)}
-                            className="font-medium text-slate-700 underline decoration-slate-300 underline-offset-4"
-                          >
-                            View details
-                          </button>
-                          <Link
-                            className="font-medium text-slate-700 underline decoration-slate-300 underline-offset-4"
-                            href={`/applications/${application.id}/edit`}
-                          >
-                            Edit application
-                          </Link>
-                        </div>
-                      </div>
-
-                      <div>
-                        <p className="text-sm font-medium text-slate-800">{application.role}</p>
-                        <p className="mt-1 text-sm text-slate-500">{application.location}</p>
-                        <p className="mt-2 font-mono text-xs text-slate-500">
-                          {application.resumeVersion ?? "Resume version not set"}
-                        </p>
-                      </div>
-
-                      <div>
-                        {/* Quick updates make the tracker usable for day-to-day recruiting
-                            without forcing a full-page edit for every stage change. */}
-                        <QuickStatusForm
-                          applicationId={application.id}
-                          currentStatus={application.status}
-                        />
-                      </div>
-
-                      <div>
-                        <p className="text-sm text-slate-800">{formatDate(application.nextDeadline)}</p>
-                        <p className="mt-1 font-mono text-xs text-slate-500">
-                          Applied {formatDate(application.appliedAt)}
-                        </p>
-                      </div>
-
-                      <div>
-                        {application.contact ? (
-                          <>
-                            <p className="text-sm font-medium text-slate-800">
-                              {application.contact.name}
-                            </p>
-                            <p className="mt-1 text-sm text-slate-500">
-                              {application.contact.title}
-                            </p>
-                            <p className="mt-1 font-mono text-xs text-slate-500">
-                              {application.contact.channel}
-                            </p>
-                          </>
-                        ) : (
-                          <p className="text-sm text-slate-500">No contact attached yet</p>
-                        )}
-                      </div>
-
-                      <div>
-                        <p className="text-sm leading-6 text-slate-600">{application.notes}</p>
-                        <div className="mt-2 flex flex-wrap gap-2">
-                          {application.tags.map((tag) => (
-                            <span
-                              key={tag}
-                              className="rounded-full bg-slate-100 px-2.5 py-1 font-mono text-xs text-slate-500"
-                            >
-                              {tag}
-                            </span>
-                          ))}
-                        </div>
-                      </div>
-                    </div>
-                  ))}
-                  {filteredApplications.length === 0 ? (
-                    <div className="px-4 py-10 text-center">
-                      {/* Empty states matter because filters often fail due to user input,
-                          not because the app is broken. */}
-                      <p className="text-sm font-medium text-slate-700">
-                        No applications match these filters.
-                      </p>
-                      <p className="mt-2 text-sm text-slate-500">
-                        Try clearing a filter or broadening your search terms.
-                      </p>
-                    </div>
-                  ) : null}
-                </div>
-              </div>
+              <ApplicationTable
+                key={JSON.stringify([
+                  deferredSearch,
+                  selectedStatus,
+                  selectedLocation,
+                  selectedSort,
+                ])}
+                applications={filteredApplications}
+                readOnly={readOnly}
+                onOpen={setSelectedApplicationId}
+                onClear={clearFilters}
+              />
             )}
             {selectedView === "board" && filteredApplications.length === 0 ? (
               <div className="mt-4 rounded-[1.5rem] border border-dashed border-slate-200 bg-white/70 px-4 py-8 text-center">
@@ -533,13 +488,15 @@ export function DashboardShell({
                   No applications match these filters.
                 </p>
                 <p className="mt-2 text-sm text-slate-500">
-                  Try clearing a filter or switching to a broader slice of your pipeline.
+                  Try clearing a filter or switching to a broader slice of your
+                  pipeline.
                 </p>
               </div>
             ) : null}
             <div className="mt-4 rounded-[1.5rem] bg-slate-50/80 px-4 py-3 text-sm text-slate-600">
-              Use board view when you want to move quickly between stages, and table view when
-              you want to compare details across multiple applications.
+              Use board view when you want to move quickly between stages, and
+              table view when you want to compare details across multiple
+              applications.
             </div>
           </div>
         </section>
@@ -547,6 +504,7 @@ export function DashboardShell({
 
       <ApplicationDetailModal
         application={selectedApplication}
+        readOnly={readOnly}
         onClose={() => setSelectedApplicationId(null)}
       />
     </>

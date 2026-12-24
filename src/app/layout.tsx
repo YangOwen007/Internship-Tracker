@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { Providers } from "@/app/providers";
 import { SiteFooter } from "@/app/_components/site-footer";
 import "./globals.css";
 
@@ -21,7 +20,7 @@ export default function RootLayout({
   return (
     <html lang="en" className="h-full antialiased">
       <body className="min-h-full flex flex-col">
-        <Providers>{children}</Providers>
+        {children}
         <SiteFooter />
       </body>
     </html>

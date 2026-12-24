@@ -2,10 +2,7 @@ import { compare } from "bcryptjs";
 import { type NextAuthOptions } from "next-auth";
 import CredentialsProvider from "next-auth/providers/credentials";
 import { z } from "zod";
-import {
-  consumeRateLimit,
-  getClientIpFromHeaders,
-} from "@/lib/security";
+import { consumeRateLimit, getClientIpFromHeaders } from "@/lib/security";
 import { getUserAccountByEmail } from "@/lib/user-account-store";
 
 const credentialsSchema = z.object({
@@ -13,10 +10,15 @@ const credentialsSchema = z.object({
   password: z.string().min(8).max(72),
 });
 
-if (process.env.NODE_ENV === "production" &&
-    (!process.env.NEXTAUTH_SECRET || process.env.NEXTAUTH_SECRET.length < 32 ||
-      process.env.NEXTAUTH_SECRET.includes("replace-this"))) {
-  throw new Error("NEXTAUTH_SECRET must be a strong, non-placeholder secret in production.");
+if (
+  process.env.NODE_ENV === "production" &&
+  (!process.env.NEXTAUTH_SECRET ||
+    process.env.NEXTAUTH_SECRET.length < 32 ||
+    process.env.NEXTAUTH_SECRET.includes("replace-this"))
+) {
+  throw new Error(
+    "NEXTAUTH_SECRET must be a strong, non-placeholder secret in production.",
+  );
 }
 
 export const authOptions: NextAuthOptions = {
@@ -69,9 +71,7 @@ export const authOptions: NextAuthOptions = {
           return null;
         }
 
-        const user = await getUserAccountByEmail(
-          parsedCredentials.data.email,
-        );
+        const user = await getUserAccountByEmail(parsedCredentials.data.email);
 
         if (!user?.passwordHash) {
           return null;
@@ -90,16 +90,18 @@ export const authOptions: NextAuthOptions = {
           id: user.id,
           email: user.email,
           name: user.name,
+          sessionVersion: user.sessionVersion,
         };
       },
     }),
   ],
   callbacks: {
-    // JWT storage keeps auth lightweight here because we only need a signed
-    // session cookie, not a separate session table.
+    // JWTs carry the account's revocation counter, not its password hash.
+    // Protected server reads compare it with the current database value.
     async jwt({ token, user }) {
       if (user) {
         token.sub = user.id;
+        token.sessionVersion = user.sessionVersion;
       }
 
       return token;
@@ -107,6 +109,7 @@ export const authOptions: NextAuthOptions = {
     async session({ session, token }) {
       if (session.user && token.sub) {
         session.user.id = token.sub;
+        session.user.sessionVersion = token.sessionVersion;
       }
 
       return session;

@@ -2,6 +2,7 @@ import { redirect } from "next/navigation";
 import { getServerSession } from "next-auth";
 import { authOptions } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
+import { isSessionVersionCurrent } from "@/lib/session-version";
 
 export async function getCurrentUser() {
   const session = await getServerSession(authOptions);
@@ -10,11 +11,15 @@ export async function getCurrentUser() {
     return null;
   }
 
-  return prisma.user.findUnique({
+  const user = await prisma.user.findUnique({
     where: {
       id: session.user.id,
     },
   });
+  return user &&
+    isSessionVersionCurrent(session.user.sessionVersion, user.sessionVersion)
+    ? user
+    : null;
 }
 
 export async function requireCurrentUser() {

@@ -1,12 +1,11 @@
 import { redirect } from "next/navigation";
-import { getServerSession } from "next-auth";
 import { ForgotPasswordForm } from "@/app/forgot-password/_components/forgot-password-form";
-import { authOptions } from "@/lib/auth";
+import { getCurrentUser } from "@/lib/auth-user";
 
 export default async function ForgotPasswordPage() {
-  const session = await getServerSession(authOptions);
+  const user = await getCurrentUser();
 
-  if (session?.user?.id) {
+  if (user) {
     redirect("/");
   }
 
@@ -19,8 +18,8 @@ export default async function ForgotPasswordPage() {
             Reset your password.
           </h1>
           <p className="mt-4 max-w-2xl text-base leading-7 text-slate-600">
-            Enter the email address tied to your account and we&apos;ll send you a link
-            to choose a new password.
+            Enter the email address tied to your account and we&apos;ll send you
+            a link to choose a new password.
           </p>
         </div>
 
@@ -30,8 +29,8 @@ export default async function ForgotPasswordPage() {
             Send a recovery email
           </h2>
           <p className="mt-3 text-sm leading-6 text-slate-600">
-            For security, we&apos;ll show the same confirmation whether or not the email
-            exists in the system.
+            For security, we&apos;ll show the same confirmation whether or not
+            the email exists in the system.
           </p>
           <div className="mt-6">
             <ForgotPasswordForm />

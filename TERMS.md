@@ -1,6 +1,6 @@
 # Terms of use
 
-Last updated: October 15, 2026
+Last updated: December 23, 2026
 
 Generated from `src/lib/legal-content.ts`. The deployed page also displays the configured private contact email and deployment-specific disclosures. Do not treat missing operator/provider details as finalized.
 

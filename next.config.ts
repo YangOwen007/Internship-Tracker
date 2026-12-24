@@ -16,6 +16,11 @@ const contentSecurityPolicy = [
 ].join("; ");
 
 const nextConfig: NextConfig = {
+  // Keep framework-generated agent reminders out of the user's source tree;
+  // dependency upgrades are reviewed explicitly through audit/build checks.
+  agentRules: false,
+  experimental: { agentUpgrade: false },
+  devIndicators: false,
   poweredByHeader: false,
   reactStrictMode: true,
   async headers() {

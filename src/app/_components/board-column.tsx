@@ -14,6 +14,8 @@ type BoardColumnProps = {
   status: ApplicationRecord["status"];
   applications: ApplicationRecord[];
   isPending: boolean;
+  readOnly?: boolean;
+  onOpenApplication?: (id: string) => void;
   onMoveApplication: (
     applicationId: string,
     nextStatus: ApplicationRecord["status"],
@@ -45,13 +47,17 @@ function parseDragPayload(rawPayload: string) {
 function DraggableCard({
   application,
   isPending,
+  readOnly,
+  onOpenApplication,
 }: {
   application: ApplicationRecord;
   isPending: boolean;
+  readOnly?: boolean;
+  onOpenApplication?: (id: string) => void;
 }) {
   return (
     <article
-      draggable={!isPending}
+      draggable={!isPending && !readOnly}
       onDragStart={(event) => {
         event.dataTransfer.setData(
           "application/json",
@@ -63,7 +69,11 @@ function DraggableCard({
         event.dataTransfer.effectAllowed = "move";
       }}
       className={`app-card rounded-[1.35rem] border border-slate-200 bg-white/92 p-4 shadow-[0_10px_22px_rgba(24,33,47,0.05)] transition ${
-        isPending ? "opacity-70" : "cursor-grab active:cursor-grabbing"
+        isPending
+          ? "opacity-70"
+          : readOnly
+            ? ""
+            : "cursor-grab active:cursor-grabbing"
       }`}
     >
       {/* These cards support drag-and-drop now, but still keep links and notes visible
@@ -107,20 +117,34 @@ function DraggableCard({
       ) : null}
 
       <div className="mt-3 flex flex-wrap gap-3 text-sm">
-        <Link
-          href={`/applications/${application.id}/edit`}
-          className="font-medium text-slate-700 underline decoration-slate-300 underline-offset-4"
-        >
-          Edit details
-        </Link>
-        <a
-          href={application.jobLink}
-          target="_blank"
-          rel="noreferrer"
-          className="text-slate-500 underline decoration-slate-300 underline-offset-4"
-        >
-          Open posting
-        </a>
+        {onOpenApplication ? (
+          <button
+            type="button"
+            onClick={() => onOpenApplication(application.id)}
+            aria-label={`View details for ${application.company}`}
+            className="underline underline-offset-4"
+          >
+            View details
+          </button>
+        ) : null}
+        {!readOnly ? (
+          <>
+            <Link
+              href={`/applications/${application.id}/edit`}
+              className="font-medium text-slate-700 underline decoration-slate-300 underline-offset-4"
+            >
+              Edit details
+            </Link>
+            <a
+              href={application.jobLink}
+              target="_blank"
+              rel="noreferrer"
+              className="text-slate-500 underline decoration-slate-300 underline-offset-4"
+            >
+              Open posting
+            </a>
+          </>
+        ) : null}
       </div>
     </article>
   );
@@ -131,16 +155,20 @@ export function BoardColumn({
   applications,
   isPending,
   onMoveApplication,
+  readOnly = false,
+  onOpenApplication,
 }: BoardColumnProps) {
   const visibleApplications = applications;
 
   return (
     <section
       onDragOver={(event) => {
+        if (readOnly) return;
         event.preventDefault();
         event.dataTransfer.dropEffect = "move";
       }}
       onDrop={(event) => {
+        if (readOnly || isPending) return;
         event.preventDefault();
 
         const rawPayload = event.dataTransfer.getData("application/json");
@@ -151,7 +179,10 @@ export function BoardColumn({
 
         const parsedPayload = parseDragPayload(rawPayload);
 
-        if (!parsedPayload.success || parsedPayload.data.fromStatus === status) {
+        if (
+          !parsedPayload.success ||
+          parsedPayload.data.fromStatus === status
+        ) {
           return;
         }
 
@@ -165,7 +196,9 @@ export function BoardColumn({
             className="h-3 w-3 rounded-full"
             style={{ backgroundColor: statusChartColors[status] }}
           />
-          <span className={`rounded-full px-3 py-1 text-xs font-medium ${statusColors[status]}`}>
+          <span
+            className={`rounded-full px-3 py-1 text-xs font-medium ${statusColors[status]}`}
+          >
             {statusLabels[status]}
           </span>
         </div>
@@ -177,7 +210,9 @@ export function BoardColumn({
       <div className="mt-4 space-y-3">
         {visibleApplications.length === 0 ? (
           <div className="rounded-2xl border border-dashed border-slate-200 bg-white/70 px-4 py-6 text-center text-sm text-slate-500">
-            Drop an application here.
+            {readOnly
+              ? "No example applications in this stage."
+              : "Drop an application here."}
           </div>
         ) : (
           visibleApplications.map((application) => (
@@ -185,6 +220,8 @@ export function BoardColumn({
               key={application.id}
               application={application}
               isPending={isPending}
+              readOnly={readOnly}
+              onOpenApplication={onOpenApplication}
             />
           ))
         )}

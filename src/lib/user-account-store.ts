@@ -5,6 +5,7 @@ export type UserAccountRecord = {
   email: string;
   name: string | null;
   passwordHash: string | null;
+  sessionVersion: number;
 };
 
 export async function getUserAccountByEmail(email: string) {
@@ -19,6 +20,7 @@ export async function getUserAccountByEmail(email: string) {
       email: true,
       name: true,
       passwordHash: true,
+      sessionVersion: true,
     },
   });
 }
@@ -33,6 +35,7 @@ export async function setUserPasswordHash(
     },
     data: {
       passwordHash,
+      sessionVersion: { increment: 1 },
     },
   });
 }

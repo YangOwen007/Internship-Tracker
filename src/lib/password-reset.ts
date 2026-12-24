@@ -50,11 +50,7 @@ export async function resetPasswordWithToken(options: {
     },
   });
 
-  if (
-    !tokenRecord ||
-    tokenRecord.usedAt ||
-    tokenRecord.expiresAt <= now
-  ) {
+  if (!tokenRecord || tokenRecord.usedAt || tokenRecord.expiresAt <= now) {
     return null;
   }
 
@@ -73,6 +69,9 @@ export async function resetPasswordWithToken(options: {
       },
       data: {
         passwordHash: options.passwordHash,
+        // Revoke every existing browser session in the same transaction as
+        // the password change, so partial failures cannot leave the old session valid.
+        sessionVersion: { increment: 1 },
       },
     });
   });

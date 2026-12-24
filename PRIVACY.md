@@ -1,6 +1,6 @@
 # Privacy notice
 
-Last updated: October 15, 2026
+Last updated: December 23, 2026
 
 Generated from `src/lib/legal-content.ts`. The deployed page also displays the configured private contact email and deployment-specific disclosures. Do not treat missing operator/provider details as finalized.
 
@@ -10,7 +10,7 @@ Internship Tracker is an independent portfolio project operated by Owen Yang. Us
 
 ## Information we process
 
-We store your account name, email address, password hash, tutorial preference, and account timestamps. We also store the applications you enter: companies, roles, locations, statuses, dates, compensation text, job links, notes, tags, resume-version labels, and optional recruiter or referral contact details. We do not accept uploaded resume files.
+We store your account name, email address, password hash, session-revocation counter, tutorial preference, and account timestamps. We also store the applications you enter: companies, roles, locations, statuses, dates, compensation text, job links, notes, tags, resume-version labels, and optional recruiter or referral contact details. We do not accept uploaded resume files. The public read-only demo uses separately generated fictional records and does not read account records.
 
 Your password is processed during signup, sign-in, password changes, and account deletion; the database stores a bcrypt hash rather than your readable password. Password-reset records contain a hashed token, timestamps, and account reference. The raw reset link is delivered to the recipient and processed by the email provider.
 
@@ -32,7 +32,7 @@ Job links and other external links lead to independently operated sites. Those s
 
 ## Cookies and browser settings
 
-Authentication cookies support sign-in sessions, callback navigation, and protection against forged authentication requests. Sessions are configured for up to seven days. Blocking these cookies may prevent sign-in. We do not currently use non-essential tracking cookies or cross-site behavioral advertising, and the application does not change its behavior in response to a browser Do Not Track signal. Reassess this notice and any consent requirements before adding tracking.
+Authentication cookies support sign-in sessions, callback navigation, and protection against forged authentication requests. Sessions are configured for up to seven days. Password changes increment the account's revocation counter, preventing older sessions from accessing protected application data even if a cookie remains in another browser until expiry. Blocking these cookies may prevent sign-in. We do not currently use non-essential tracking cookies or cross-site behavioral advertising, and the application does not change its behavior in response to a browser Do Not Track signal. Reassess this notice and any consent requirements before adding tracking.
 
 ## Retention and deletion
 

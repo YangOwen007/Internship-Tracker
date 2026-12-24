@@ -1,5 +1,9 @@
 # Public review and deployment assessment
 
+> Historical review from the October 2026 preparation pass. Some limitations
+> below have since been addressed. See [the December readiness report](recruiter-readiness.md)
+> and [current architecture](architecture.md) for the latest behavior.
+
 Reviewed October 5, 2026. Scope: current source/configuration, reachable Git history, production artifacts, GitHub default-branch presentation and Actions, local PostgreSQL, and local production browser journeys.
 
 ## 1. Overall assessment

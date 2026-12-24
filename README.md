@@ -1,16 +1,51 @@
 # Internship Tracker
 
-A student application tracker for keeping companies, roles, deadlines, and recruiting progress in one place.
+A full-stack recruiting workspace: track applications, move between stages, prepare for interviews, and see what needs attention next.
+
+**Next.js 16 / React 19 / TypeScript / PostgreSQL / Prisma / Tailwind CSS**
+
+## Review it in a minute
+
+Start the app and open **[/demo](http://localhost:3000/demo)**. No login or running
+database is needed to explore 32 fictional records using the real dashboard
+components. Try search, combined filters, sorting, pagination, board view, chart
+timeframes, and application details. The demo is read-only and never queries user
+records. There is no published hosted URL yet.
+
+For a fresh checkout, the database-free preview needs only Node.js 24 and pnpm:
+
+```sh
+git clone https://github.com/YangOwen007/Internship-Tracker.git
+cd Internship-Tracker
+cp .env.example .env
+pnpm install --frozen-lockfile
+pnpm dev
+```
+
+In PowerShell, use `Copy-Item .env.example .env`. Do not overwrite an existing
+private `.env`. Development credentials/configuration are not suitable for public
+hosting. The authenticated workspace additionally needs the PostgreSQL setup below.
+
+| Engineering detail | Evidence |
+| --- | --- |
+| User-scoped data and normalized relations | [Schema](prisma/schema.prisma), [authorization tests](test/database-authorization.test.ts) |
+| Single-use recovery and account-wide session revocation | [Reset transaction](src/lib/password-reset.ts), [session guard](src/lib/auth-user.ts) |
+| Clock-controlled analytics with explicit definitions | [Analytics regression tests](test/dashboard-analytics.test.ts), [architecture](docs/architecture.md) |
+| Shared-component demo and bounded 25-row table rendering | [Demo route](src/app/demo/page.tsx), [table](src/app/_components/application-table.tsx) |
+| Repeatable verification | [GitHub Actions](.github/workflows/ci.yml), `pnpm verify`, `pnpm test:all` |
+
+See the [architecture and tradeoffs](docs/architecture.md) and the
+[portfolio walkthrough/interview guide](docs/recruiter-guide.md), including resume
+bullet drafts that avoid invented usage or performance claims.
 
 ## Current status
 
 The app runs locally with Node.js 24 and PostgreSQL 16. There is no published demo URL. Deployment requires a hosting account, PostgreSQL, authentication secrets, and a verified email sender. See the [deployment guide](docs/deployment-guide.md).
 
-The dashboard screenshot below comes from a local production build using a disposable test account and synthetic application. The [shot list](docs/screenshot-shotlist.md) covers additional screens. Original project material is [MIT-licensed](LICENSE); third-party material retains its own licenses.
-
-![Dashboard with a synthetic application](docs/screenshots/dashboard.png)
-
-[View the login screen](docs/screenshots/login.png).
+Earlier synthetic-data captures: [dashboard](docs/screenshots/dashboard.png) and
+[login](docs/screenshots/login.png). They predate the new landing/demo flow; the
+running demo is the current UI. Original material is [MIT-licensed](LICENSE);
+dependencies retain their own licenses.
 
 ## Functionality
 
@@ -20,6 +55,8 @@ The dashboard screenshot below comes from a local production build using a dispo
 - Dashboard charts, analytics timeframes, a priority queue, and a replayable introductory tour.
 - User-scoped records and database readiness at `/api/health`.
 - Privacy/terms pages, a public project contact, and password-confirmed account deletion in Account settings.
+- A public product landing page and a read-only demo, isolated from user records.
+- Paginated semantic table markup and compact pipeline previews for larger searches.
 
 ## Architecture and tradeoffs
 
@@ -27,7 +64,13 @@ Next.js 16 App Router serves pages and server actions. React 19, TypeScript, and
 
 Users own applications and tags. Each application has at most one contact and a many-to-many tag relation. Notes remain a string to keep editing straightforward. Analytics load all of a user's applications, which is simple for an individual search but unsuitable for unlimited datasets.
 
-JWT sessions avoid a session table, but existing sessions are not automatically revoked on password reset. The process-local limiter does not coordinate across serverless instances. Public signup is therefore off by default in production; enabling it requires shared abuse controls.
+JWTs carry an account session version checked against PostgreSQL at protected
+entry points. Password changes increment it transactionally, so older sessions
+cannot access protected records. This adds a database read but avoids a session
+table. Apply the additive session-version migration before starting updated code;
+legacy cookies require sign-in again. The process-local limiter does not
+coordinate across serverless instances. Production public signup defaults off;
+shared abuse controls and finalized legal/provider disclosures remain prerequisites.
 
 ## Run from a clean checkout
 
@@ -74,16 +117,32 @@ pnpm lint
 pnpm typecheck
 pnpm policies:check
 pnpm test
+pnpm test:integration
 pnpm security:scan
 pnpm security:audit
 pnpm build
 ```
 
-Tests require local PostgreSQL with migrations applied. They create unique temporary users and clean up their own records. Coverage includes helper validation, tenant-scoped updates, and reset-token reuse/concurrency. `pnpm security:scan -- --history` checks selected credential formats in Git history without printing matches. It is not exhaustive.
+`pnpm test` runs the database-free unit suite: analytics/date boundaries,
+pagination, demo fixtures, session-version claims, legal configuration, and
+validation/security helpers. `pnpm test:integration` requires local PostgreSQL
+with migrations applied and covers tenant-scoped updates, deletion cascades, and
+reset-token concurrency/revocation. Tests create unique fixture users and clean
+up their own records. `pnpm test:all` runs both suites; `pnpm verify` runs local
+lint/types/policy/unit/build and production HTTP smoke checks without requiring a
+live database. `pnpm test:smoke` starts a temporary localhost production server
+with an intentionally unreachable database URL; run it after `pnpm build`.
+
+`pnpm security:scan -- --history` checks selected credential formats without
+printing matches; it is not exhaustive. Run dependency audits against current
+registry advisories, not just a historical green CI badge.
 
 CI installs the frozen lockfile, generates Prisma, migrates a disposable PostgreSQL service, and runs these checks. It does not seed or deploy. Dependabot proposes dependency updates.
 
-The full audit currently reports one development-only high advisory in `braces` through Next.js lint tooling, with no published patched version. CI reports that tooling advisory without suppressing it; production dependency auditing remains a blocking check.
+Security updates in the December 2026 pass stay within the current framework
+major versions. Production dependency auditing remains a blocking CI check;
+development-tool advisories are reported separately. See the dated
+[readiness report](docs/recruiter-readiness.md) for actual results and limitations.
 
 ## Production execution
 
@@ -100,9 +159,9 @@ Configure production variables first. Run migrations once as a release step. Rea
 ## Known limitations
 
 - Distributed login/signup/recovery abuse protection remains an operator responsibility.
-- General session revocation, email verification, and automatic inactive-account deletion are not implemented. Account deletion removes live records and prevents further private-workspace access; other browsers may retain an unusable account's JWT until expiry.
+- Password changes revoke account-wide access, but there is no per-device session UI, email verification, or automatic inactive-account deletion. Other browsers may retain an unusable JWT cookie until expiry.
 - Provider log/backup retention must be configured. The approved 30-day maximum is a target, not an enforced promise yet. Expired-reset cleanup is provided but must be scheduled by the operator.
-- The dashboard lacks server-side pagination.
+- Table rendering is client-paginated; the database still loads the complete per-user dataset and board rendering is not paginated. Historical funnel analytics would require status-event records.
 - Browser end-to-end and automated accessibility coverage are incomplete.
 - No release tag, hosted demo, or uptime monitoring is configured; screenshots do not cover every screen.
 - Public launch still requires final provider/privacy disclosures, actual agreements/settings, distribution-specific license review, and applicable-law assessment.

@@ -37,14 +37,21 @@ pnpm build
 pnpm start
 ```
 
-Run `pnpm test` against a separate local/test database, never production. Back up before migrations. Never use `db:setup`, `db:push`, or seeds as a production release step.
+`pnpm test` runs without a database. Run `pnpm test:integration` (or `pnpm test:all`)
+against a separate local/test database, never production. Back up before migrations.
+Never use `db:setup`, `db:push`, or seeds as a production release step.
+
+The `20261223_session_revocation` migration adds a session counter without removing
+account/application data. Apply it before updated code. Existing cookies without
+a version claim require sign-in again. Rolling back to older code would stop
+enforcing revocation and needs explicit review.
 
 For Vercel, import the repository, select Node.js 24, use the pinned pnpm version and frozen install, and build with `pnpm build`. Apply migrations separately before switching traffic. No Vercel project is created by this repo.
 
 ## Smoke checks
 
 1. GET `/api/health`: expect 200 and `database: "reachable"`; expect 503 with PostgreSQL unavailable. This does not verify email.
-2. Signed-out visits to the dashboard and create/edit pages must redirect to login.
+2. Signed-out `/` shows the public landing page and `/demo` shows fictional read-only records. Account settings and create/edit pages must redirect to login. Revoked session cookies must not authorize protected records.
 3. Use synthetic staging accounts to test login, create/edit, filters, board status changes, tutorial, and sign-out.
 4. Verify recovery email delivery, HTTPS origin, expired links, and single-use links. No development preview link should appear in production.
 5. Test two-user isolation and mobile/keyboard navigation. Inspect CSP and HTTPS cookie behavior.
@@ -75,4 +82,13 @@ For a bad release, restore the last verified app commit. Do not blindly reverse 
 - Missing tables/client errors: run `db:generate` during build and `db:migrate:deploy` against the correct database.
 - Email failure: check provider quota, API key, verified sender, and origin. Users receive the same confirmation regardless of account existence/delivery failure.
 
-Existing JWT sessions survive a password reset; session revocation needs a separate design. CSP permits inline scripts/styles for hydration; nonce-based CSP is deferred. Distributed rate limiting, full browser QA, and backup restoration remain launch prerequisites.
+Password changes increment the session version in the reset transaction; verify
+that old sessions cannot reach protected pages or mutations. Per-device session
+management is not implemented. CSP permits inline scripts/styles for hydration;
+nonce-based CSP is deferred. Distributed rate limiting, authenticated browser QA,
+and backup restoration remain launch prerequisites.
+
+The new public `/demo` uses only fictional fixtures and requires no account or
+database query. Signed-out `/` shows a product landing page. Neither route is a
+substitute for configuring the application before hosting it publicly. Do not
+advertise a deployed demo URL until a real deployment has been verified.

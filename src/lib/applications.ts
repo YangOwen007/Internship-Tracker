@@ -44,19 +44,14 @@ export type BreakdownDatum = {
 
 export type PriorityApplication = Pick<
   ApplicationRecord,
-  | "id"
-  | "company"
-  | "role"
-  | "status"
-  | "nextDeadline"
-  | "contact"
-  | "location"
+  "id" | "company" | "role" | "status" | "nextDeadline" | "contact" | "location"
 > & {
   urgencyLabel: string;
 };
 
 export type DashboardMetrics = {
   total: number;
+  submitted: number;
   responseRate: number;
   interviewRate: number;
   offerRate: number;
@@ -110,12 +105,14 @@ export function formatDate(value: string | null) {
 
 export function getDashboardMetrics(
   applications: ApplicationRecord[],
+  now = new Date(),
 ): DashboardMetrics {
   const total = applications.length;
 
   if (total === 0) {
     return {
       total: 0,
+      submitted: 0,
       responseRate: 0,
       interviewRate: 0,
       offerRate: 0,
@@ -144,6 +141,12 @@ export function getDashboardMetrics(
     "final_round",
   ];
 
+  // Rates describe current statuses, not historical conversion events. Saved
+  // interests and archived records cannot establish a known submission cohort.
+  const submitted = applications.filter(
+    (application) =>
+      application.status !== "interested" && application.status !== "archived",
+  ).length;
   const responses = applications.filter((application) =>
     responseStatuses.includes(application.status),
   ).length;
@@ -157,14 +160,18 @@ export function getDashboardMetrics(
     activeStatuses.includes(application.status),
   ).length;
   const deadlines = applications.filter(
-    (application) => application.nextDeadline !== null,
+    (application) =>
+      activeStatuses.includes(application.status) &&
+      application.nextDeadline !== null &&
+      application.nextDeadline >= now.toISOString().slice(0, 10),
   ).length;
 
   return {
     total,
-    responseRate: Math.round((responses / total) * 100),
-    interviewRate: Math.round((interviews / total) * 100),
-    offerRate: Math.round((offers / total) * 100),
+    submitted,
+    responseRate: submitted ? Math.round((responses / submitted) * 100) : 0,
+    interviewRate: submitted ? Math.round((interviews / submitted) * 100) : 0,
+    offerRate: submitted ? Math.round((offers / submitted) * 100) : 0,
     active,
     deadlines,
   };
@@ -184,8 +191,7 @@ export function filterApplications(
       application.company.toLowerCase().includes(normalizedSearch) ||
       application.role.toLowerCase().includes(normalizedSearch);
 
-    const matchesStatus =
-      status.length === 0 || application.status === status;
+    const matchesStatus = status.length === 0 || application.status === status;
 
     const matchesLocation =
       location.length === 0 || application.location === location;
@@ -251,49 +257,46 @@ function formatWeekLabel(date: Date) {
   }).format(date);
 }
 
+export const MAX_CHART_WEEKS = 520;
+
 export function buildWeeklyApplications(
   applications: ApplicationRecord[],
   weeks: number | "all" = 6,
+  now = new Date(),
 ): WeeklyApplicationCount[] {
-  const appliedDates = applications.map(
-    (application) => new Date(`${application.appliedAt}T00:00:00Z`),
+  const weekMs = 7 * 24 * 60 * 60 * 1000;
+  const currentWeek = getWeekStart(now).getTime();
+  const today = now.toISOString().slice(0, 10);
+  const counts = new Map<number, number>();
+  let earliestWeek = currentWeek;
+  for (const application of applications) {
+    const date = new Date(`${application.appliedAt}T00:00:00Z`);
+    if (
+      !Number.isFinite(date.getTime()) ||
+      date.toISOString().slice(0, 10) !== application.appliedAt ||
+      application.appliedAt > today
+    )
+      continue;
+    const week = getWeekStart(date).getTime();
+    earliestWeek = Math.min(earliestWeek, week);
+    counts.set(week, (counts.get(week) ?? 0) + 1);
+  }
+  // Find the earliest record independently of sort order. One counting pass
+  // replaces a full-array scan for every week; bound charts against bad dates.
+  const requested =
+    weeks === "all" ? (currentWeek - earliestWeek) / weekMs + 1 : weeks;
+  const totalWeeks = Math.max(
+    1,
+    Math.min(
+      MAX_CHART_WEEKS,
+      Number.isFinite(requested) ? Math.floor(requested) : 6,
+    ),
   );
-  const latestAppliedAt =
-    appliedDates.length > 0
-      ? Math.max(...appliedDates.map((date) => date.getTime()))
-      : Date.now();
-  const anchorDate = new Date(Math.max(latestAppliedAt, Date.now()));
-  const currentWeekStart = getWeekStart(anchorDate);
-  const totalWeeks =
-    weeks === "all"
-      ? Math.max(
-          1,
-          Math.ceil(
-            (currentWeekStart.getTime() -
-              getWeekStart(
-                appliedDates.length > 0 ? appliedDates[0] : anchorDate,
-              ).getTime()) /
-              (1000 * 60 * 60 * 24 * 7),
-          ) + 1,
-        )
-      : weeks;
-  const weekStarts = Array.from({ length: totalWeeks }, (_, index) => {
-    const weekStart = new Date(currentWeekStart);
-    weekStart.setUTCDate(currentWeekStart.getUTCDate() - (totalWeeks - 1 - index) * 7);
-    return weekStart;
-  });
-
-  return weekStarts.map((weekStart) => {
-    const weekEnd = new Date(weekStart);
-    weekEnd.setUTCDate(weekStart.getUTCDate() + 7);
-
-    const value = appliedDates.filter(
-      (date) => date >= weekStart && date < weekEnd,
-    ).length;
-
+  return Array.from({ length: totalWeeks }, (_, index) => {
+    const week = currentWeek - (totalWeeks - 1 - index) * weekMs;
     return {
-      label: formatWeekLabel(weekStart),
-      value,
+      label: formatWeekLabel(new Date(week)),
+      value: counts.get(week) ?? 0,
     };
   });
 }
